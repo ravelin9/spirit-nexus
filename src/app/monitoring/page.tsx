@@ -1,6 +1,6 @@
 'use client';
 
-import { useSpirits } from '@/entities/spirit/api/spiritApi';
+import { useSpirits, useResetSpirits } from '@/entities/spirit/api/spiritApi';
 import { useCaptureSpirit } from '@/features/capture-spirit/model/useCaptureSpirit';
 import { useSpiritSSE } from '@/features/spirit-realtime/model/useSpiritSSE';
 import { SpiritList } from '@/widgets/spirit-list';
@@ -11,6 +11,7 @@ import styles from './page.module.scss';
 export default function MonitoringPage() {
   const { data: spirits, isLoading, error, refetch } = useSpirits();
   const captureMutation = useCaptureSpirit();
+  const resetMutation = useResetSpirits();
   const { notifications, showSuccess, showError, removeNotification } =
     useNotification();
 
@@ -43,13 +44,37 @@ export default function MonitoringPage() {
     refetch();
   };
 
+  const handleReset = async () => {
+    try {
+      await resetMutation.mutateAsync();
+      showSuccess('All spirits have been reset!');
+    } catch (error) {
+      showError(
+        error instanceof Error
+          ? error.message
+          : 'Failed to reset spirits. Please try again.'
+      );
+    }
+  };
+
   return (
     <div className={styles.container}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Spirit Nexus</h1>
-        <p className={styles.subtitle}>
-          Yokai Monitoring Dashboard - Tokyo Districts
-        </p>
+        <div className={styles.headerContent}>
+          <div>
+            <h1 className={styles.title}>Spirit Nexus</h1>
+            <p className={styles.subtitle}>
+              Yokai Monitoring Dashboard - Tokyo Districts
+            </p>
+          </div>
+          <button
+            className={styles.resetButton}
+            onClick={handleReset}
+            disabled={resetMutation.isPending}
+          >
+            {resetMutation.isPending ? 'Resetting...' : 'Reset Spirits'}
+          </button>
+        </div>
       </header>
 
       <main className={styles.main}>

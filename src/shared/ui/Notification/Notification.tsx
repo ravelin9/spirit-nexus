@@ -16,7 +16,7 @@ export function Notification({
   message,
   onClose,
   autoClose = true,
-  autoCloseDelay = 5000,
+  autoCloseDelay = 3000,
 }: NotificationProps) {
   useEffect(() => {
     if (autoClose) {

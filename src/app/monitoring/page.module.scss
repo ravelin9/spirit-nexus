@@ -1,4 +1,4 @@
-@import '@/shared/styles/variables';
+@use '@/shared/styles/variables' as *;
 
 .container {
   min-height: 100vh;
@@ -9,9 +9,21 @@
 }
 
 .header {
-  text-align: center;
   padding: $spacing-lg 0;
   border-bottom: 2px solid $color-border;
+}
+
+.headerContent {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  > div:first-child {
+    text-align: center;
+  }
 }
 
 .title {
@@ -28,6 +40,32 @@
   font-size: 1.125rem;
   color: $color-text-secondary;
   margin-top: $spacing-sm;
+}
+
+.resetButton {
+  position: absolute;
+  right: 0;
+  padding: $spacing-sm $spacing-lg;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  min-width: 150px;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 
 .main {

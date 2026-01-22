@@ -3,9 +3,14 @@ import { ThreatLevel, SpiritUpdateEvent } from '@/entities/spirit/model/types';
 
 const THREAT_LEVELS: ThreatLevel[] = ['low', 'medium', 'high', 'critical'];
 
-function generateRandomThreatChange(): SpiritUpdateEvent {
+function generateRandomThreatChange(): SpiritUpdateEvent | null {
   const store = getSpiritStore();
   const activeSpirits = store.getAll().filter((s) => s.status === 'active');
+
+  if (activeSpirits.length === 0) {
+    return null;
+  }
+
   const randomSpirit = activeSpirits[Math.floor(Math.random() * activeSpirits.length)];
 
   const availableLevels = THREAT_LEVELS.filter((l) => l !== randomSpirit.threatLevel);
@@ -23,24 +28,40 @@ function generateRandomThreatChange(): SpiritUpdateEvent {
 
 export async function GET() {
   const encoder = new TextEncoder();
+  let intervalId: NodeJS.Timeout | null = null;
+  let isActive = true;
 
   const stream = new ReadableStream({
     start(controller) {
-      const interval = setInterval(() => {
-        const event = generateRandomThreatChange();
-        const data = `data: ${JSON.stringify(event)}\n\n`;
-        controller.enqueue(encoder.encode(data));
+      intervalId = setInterval(() => {
+        if (!isActive) {
+          return;
+        }
+
+        try {
+          const event = generateRandomThreatChange();
+
+          if (!event) {
+            return;
+          }
+
+          const data = `data: ${JSON.stringify(event)}\n\n`;
+          controller.enqueue(encoder.encode(data));
+        } catch (error) {
+          if (intervalId) {
+            clearInterval(intervalId);
+            intervalId = null;
+          }
+          isActive = false;
+          console.error('SSE error:', error);
+        }
       }, 5000);
-
-      const cleanup = () => {
-        clearInterval(interval);
-      };
-
-      (controller as any).cleanup = cleanup;
     },
     cancel() {
-      if ((this as any).cleanup) {
-        (this as any).cleanup();
+      isActive = false;
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
       }
     },
   });
