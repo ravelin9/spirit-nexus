@@ -1,14 +1,17 @@
-import { mockSpirits } from '../_data/mockSpirits';
+import { getSpiritStore } from '../_data/spiritStore';
 import { ThreatLevel, SpiritUpdateEvent } from '@/entities/spirit/model/types';
 
 const THREAT_LEVELS: ThreatLevel[] = ['low', 'medium', 'high', 'critical'];
 
 function generateRandomThreatChange(): SpiritUpdateEvent {
-  const activeSpirits = mockSpirits.filter((s) => s.status === 'active');
+  const store = getSpiritStore();
+  const activeSpirits = store.getAll().filter((s) => s.status === 'active');
   const randomSpirit = activeSpirits[Math.floor(Math.random() * activeSpirits.length)];
 
   const availableLevels = THREAT_LEVELS.filter((l) => l !== randomSpirit.threatLevel);
   const newThreatLevel = availableLevels[Math.floor(Math.random() * availableLevels.length)];
+
+  store.update(randomSpirit.id, { threatLevel: newThreatLevel });
 
   return {
     type: 'THREAT_CHANGE',

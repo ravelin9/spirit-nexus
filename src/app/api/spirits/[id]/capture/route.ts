@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { mockSpirits } from '../../_data/mockSpirits';
+import { getSpiritStore } from '../../_data/spiritStore';
+import { ThreatLevel } from '@/entities/spirit/model/types';
 
 export async function POST(
   request: NextRequest,
@@ -7,7 +8,11 @@ export async function POST(
 ) {
   const { id } = await params;
 
-  const spirit = mockSpirits.find((s) => s.id === id);
+  const body = await request.json();
+  const { currentThreatLevel } = body as { currentThreatLevel?: ThreatLevel };
+
+  const store = getSpiritStore();
+  const spirit = store.findById(id);
 
   if (!spirit) {
     return NextResponse.json(
@@ -32,11 +37,19 @@ export async function POST(
   const isSuccess = Math.random() < 0.7;
 
   if (isSuccess) {
-    spirit.status = 'captured';
+    const updates: Partial<typeof spirit> = {
+      status: 'captured',
+    };
+
+    if (currentThreatLevel) {
+      updates.threatLevel = currentThreatLevel;
+    }
+
+    const updatedSpirit = store.update(id, updates);
 
     return NextResponse.json({
       success: true,
-      spirit,
+      spirit: updatedSpirit,
     });
   } else {
     return NextResponse.json(

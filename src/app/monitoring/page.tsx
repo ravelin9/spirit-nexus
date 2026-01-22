@@ -17,8 +17,18 @@ export default function MonitoringPage() {
   useSpiritSSE();
 
   const handleCapture = async (spiritId: string) => {
+    const spirit = spirits?.find((s) => s.id === spiritId);
+
+    if (!spirit) {
+      showError('Spirit not found');
+      return;
+    }
+
     try {
-      await captureMutation.mutateAsync(spiritId);
+      await captureMutation.mutateAsync({
+        spiritId,
+        currentThreatLevel: spirit.threatLevel,
+      });
       showSuccess('Spirit captured successfully!');
     } catch (error) {
       showError(
@@ -48,7 +58,7 @@ export default function MonitoringPage() {
           isLoading={isLoading}
           error={error}
           onCapture={handleCapture}
-          capturingId={captureMutation.isPending ? captureMutation.variables : undefined}
+          capturingId={captureMutation.isPending ? captureMutation.variables?.spiritId : undefined}
           onRetry={handleRetry}
         />
       </main>

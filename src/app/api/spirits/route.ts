@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
-import { mockSpirits } from './_data/mockSpirits';
+import { getSpiritStore } from './_data/spiritStore';
 
 export async function GET() {
+  const store = getSpiritStore();
   return NextResponse.json({
-    spirits: mockSpirits,
+    spirits: store.getAll(),
   });
 }
