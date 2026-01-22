@@ -687,18 +687,18 @@ services:
 - [x] Implement POST /api/spirits/[id]/capture
 - [x] Implement SSE endpoint
 
-### Phase 3: UI Components
-- [ ] Create ThreatBadge component
-- [ ] Create SpiritCard component
-- [ ] Create CaptureButton component
-- [ ] Create Notification component
-- [ ] Create SpiritList widget
+### Phase 3: UI Components ✅
+- [x] Create ThreatBadge component
+- [x] Create SpiritCard component
+- [x] Create CaptureButton component
+- [x] Create Notification component
+- [x] Create SpiritList widget
 
-### Phase 4: Features
-- [ ] Implement useSpirits hook
-- [ ] Implement useCaptureSpirit with optimistic updates
-- [ ] Implement useSpiritSSE hook
-- [ ] Integrate notification system
+### Phase 4: Features ✅
+- [x] Implement useSpirits hook
+- [x] Implement useCaptureSpirit with optimistic updates
+- [x] Implement useSpiritSSE hook
+- [x] Integrate notification system
 
 ### Phase 5: Integration
 - [ ] Create monitoring page
