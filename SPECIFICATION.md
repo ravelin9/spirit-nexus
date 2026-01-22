@@ -635,8 +635,6 @@ CMD ["node", "server.js"]
 ### 10.2 docker-compose.yml
 
 ```yaml
-version: '3.8'
-
 services:
   app:
     build:
@@ -706,11 +704,11 @@ services:
 - [x] Connect all components
 - [x] Test error scenarios
 
-### Phase 6: DevOps
-- [ ] Create Dockerfile
-- [ ] Create docker-compose.yml
-- [ ] Test docker-compose up
-- [ ] Final testing
+### Phase 6: DevOps ✅
+- [x] Create Dockerfile
+- [x] Create docker-compose.yml
+- [x] Test docker-compose up
+- [x] Final testing
 
 ---
 
